@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ダイナマイト野球</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<style>
+
+body{
+margin:0;
+background:#0b6623;
+color:white;
+text-align:center;
+font-family:sans-serif;
+}
+
+canvas{
+background:#3fa34d;
+border:4px solid white;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2>⚾ ダイナマイト野球</h2>
+<p>スペースキーでスイング</p>
+
+<canvas id="game" width="800" height="500"></canvas>
+
+<script>
+
+const canvas=document.getElementById("game")
+const ctx=canvas.getContext("2d")
+
+let score=0
+let ball={x:100,y:250,vx:6,vy:0}
+let batting=false
+
+document.addEventListener("keydown",e=>{
+if(e.key===" "){
+batting=true
+}
+})
+
+function resetBall(){
+
+ball.x=100
+ball.y=200+Math.random()*100
+batting=false
+
+}
+
+function update(){
+
+ball.x+=ball.vx
+
+if(ball.x>750){
+
+let hit=Math.abs(ball.y-260)<30 && batting
+
+if(hit){
+
+if(Math.random()<0.3){
+
+score+=4
+alert("ホームラン！")
+
+}else{
+
+score+=1
+alert("ヒット！")
+
+}
+
+}else{
+
+alert("ストライク！")
+
+}
+
+resetBall()
+
+}
+
+}
+
+function drawBatter(){
+
+let x=750
+let y=260
+
+ctx.strokeStyle="white"
+ctx.lineWidth=2
+
+ctx.beginPath()
+ctx.arc(x,y-20,10,0,Math.PI*2)
+ctx.stroke()
+
+ctx.beginPath()
+ctx.moveTo(x,y-10)
+ctx.lineTo(x,y+20)
+ctx.stroke()
+
+ctx.beginPath()
+ctx.moveTo(x,y)
+ctx.lineTo(x-15,y-10)
+ctx.moveTo(x,y)
+ctx.lineTo(x+15,y-10)
+ctx.stroke()
+
+ctx.beginPath()
+ctx.moveTo(x,y+20)
+ctx.lineTo(x-10,y+40)
+ctx.moveTo(x,y+20)
+ctx.lineTo(x+10,y+40)
+ctx.stroke()
+
+}
+
+function draw(){
+
+ctx.clearRect(0,0,800,500)
+
+ctx.fillStyle="white"
+ctx.fillRect(750,230,5,60)
+
+drawBatter()
+
+ctx.fillStyle="orange"
+ctx.beginPath()
+ctx.arc(ball.x,ball.y,6,0,Math.PI*2)
+ctx.fill()
+
+ctx.fillStyle="white"
+ctx.font="22px sans-serif"
+ctx.fillText("Score: "+score,20,30)
+
+}
+
+function loop(){
+
+update()
+draw()
+requestAnimationFrame(loop)
+
+}
+
+loop()
+
+</script>
+
+</body>
+</html>
